@@ -1,7 +1,7 @@
 import openpyxl as xl
 import json
 import shutil
-from common_functions import getCellNo, next_month
+from common_functions import format_month, getCellNo, next_month
 from custloans import write_custloan_details
 from expenses import write_expense_details
 from investments import write_invest_details
@@ -93,7 +93,7 @@ def write_summary(sheet, rowNo, currDet, bankDet, totInvest, totExp, totLoan, cu
         sheet.cell(rowNo, summLoanNameCol).value = 'Total EMI'
         sheet.cell(rowNo, summLoanAmtCol).value = "=sum(" + sheet.cell(2, 5).coordinate + ":" + sheet.cell(rowNo-1, 5).coordinate + ")"
         sheet.cell(rowNo+1, summHeaderCol).value = 'Date'
-        sheet.cell(rowNo+1, summAmtCol).value = currDet['date']
+        sheet.cell(rowNo+1, summAmtCol).value = format_month(currDet['date'])
 
 
     # Write Custom Loan Details

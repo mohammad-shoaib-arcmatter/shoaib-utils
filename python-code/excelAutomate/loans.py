@@ -1,4 +1,4 @@
-from common_functions import getCellNo, next_month
+from common_functions import format_month, getCellNo, next_month
 
 loanMonthCol = 1
 loanTotalEMICol = loanMonthCol+1
@@ -74,7 +74,7 @@ def write_loan_emi_details(sheet, currDet, loans, maxEMI, totExpAbsCell, totInve
                 RemainingLoan = RemainingLoan - totalEMI
                 totalLoanAndEMI = totalLoanAndOthers + totalEMI
 
-                sheet.cell(rowNo, loanMonthCol).value = nextMonth
+                sheet.cell(rowNo, loanMonthCol).value = format_month(nextMonth)
                 sheet.cell(rowNo, loanTotalEMICol).value = totalEMI
                 sheet.cell(rowNo, loanRemAmtCol).value = "=" + getCellNo(sheet, rowNo-1, loanRemAmtCol) +"-" + getCellNo(sheet, rowNo, loanTotalEMICol)
                 sheet.cell(rowNo, loanTotExpCol).value = "=" + totExpAbsCell + "+" + totInvestAbsCell + "+" + str(totalEMI)

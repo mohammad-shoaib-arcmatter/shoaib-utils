@@ -4,6 +4,9 @@ import calendar
 def getCellNo(sheet, row, column):
     return sheet.cell(row, column).coordinate
 
+def format_month(currDate):
+    return datetime.strptime(currDate, '%d-%m-%Y').strftime('%b-%y')
+
 def next_month(currDate):
     currDate = datetime.strptime(currDate, '%d-%m-%Y')
     tmpDate = currDate + timedelta(days=1)
