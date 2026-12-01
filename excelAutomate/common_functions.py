@@ -15,3 +15,7 @@ def next_month(currDate):
 
     nextDate = currDate + timedelta(days=nextMonthDays)
     return nextDate.strftime('%d-%m-%Y')
+
+def add_bank_date_amount(dateDet, date, bankName, amount):
+    bankAmounts = dateDet.setdefault(date, {})
+    bankAmounts[bankName] = bankAmounts.get(bankName, 0) + amount

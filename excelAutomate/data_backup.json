@@ -1,9 +1,9 @@
 {
   "currDet": [
     {
-      "date": "30-09-2026",
-      "yearStDate": "01-01-2025",
-      "yearStAmt": "2175"
+      "date": "31-12-2026",
+      "yearStDate": "01-01-2027",
+      "yearStAmt": "3500"
     }
   ],
   "expenses": [
@@ -34,7 +34,7 @@
       "investName": "PPF"
     },
     {
-      "investAmt": "7.5",
+      "investAmt": "0",
       "investBank": "HDFC",
       "investDate": "1",
       "investName": "SIP"
@@ -45,42 +45,43 @@
       "loanAmt": "20.5",
       "loanBank": "ICICI",
       "loanDate": "10",
-      "loanEMI": "55",
+      "loanEMI": "52",
       "loanName": "ICICI PL 2"
     },
     {
       "loanAmt": "27",
       "loanBank": "ICICI",
       "loanDate": "3",
-      "loanEMI": "42",
+      "loanEMI": "39",
       "loanName": "Amazon Loan"
     },
     {
       "loanAmt": "16.5",
       "loanBank": "ICICI",
       "loanDate": "1",
-      "loanEMI": "29",
+      "loanEMI": "26",
       "loanName": "ICICI PL 1"
     },
     {
-      "loanAmt": "35",
+      "loanAmt": "10.5",
       "loanBank": "HDFC",
       "loanDate": "1",
-      "loanEMI": "7",
-      "loanName": "Navi Loan"
+      "loanEMI": "22",
+      "loanName": "HDFC CC Loan"
     },
     {
-      "loanAmt": "20",
+      "loanAmt": "25",
       "loanBank": "HDFC",
       "loanDate": "1",
-      "loanEMI": "2",
-      "loanName": "ICICI CC Loan"
+      "loanEMI": "10",
+      "loanName": "Navi Loan"
     }
   ],
   "custloans": [
     {
-      "custloanAmt": "350",
+      "custloanAmt": "450",
       "custloanName": "Saif"
     }
-  ]
+  ],
+  "cash": "10"
 }
