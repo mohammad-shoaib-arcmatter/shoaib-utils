@@ -4,7 +4,7 @@ if TYPE_CHECKING:
     from write_excel import ExcelReport
 
 
-custloanNameCol = 4
+custloanNameCol = 5
 custloanAmtCol = custloanNameCol+1
 
 def write_custloan_details(report: 'ExcelReport') -> None:

@@ -14,8 +14,9 @@ def write_expense_details(report: 'ExcelReport') -> None:
         sheet.cell(report.rowNo, 1).value = expDate
         sheet.cell(report.rowNo, 2).value = exp['expName']
         sheet.cell(report.rowNo, 3).value = expAmt
-        sheet.cell(report.rowNo, 4).value = 0
+        sheet.cell(report.rowNo, 4).value = exp['expBank']
         sheet.cell(report.rowNo, 5).value = 0
+        sheet.cell(report.rowNo, 6).value = 0
         report.rowNo += 1
 
         report.totExp += expAmt

@@ -14,8 +14,9 @@ def write_invest_details(report: 'ExcelReport') -> None:
         sheet.cell(report.rowNo, 1).value = investDate
         sheet.cell(report.rowNo, 2).value = invest['investName']
         sheet.cell(report.rowNo, 3).value = investAmt
-        sheet.cell(report.rowNo, 4).value = 0
+        sheet.cell(report.rowNo, 4).value = invest['investBank']
         sheet.cell(report.rowNo, 5).value = 0
+        sheet.cell(report.rowNo, 6).value = 0
         report.rowNo += 1
 
         report.totInvest += investAmt

@@ -11,7 +11,7 @@ from loans import write_loan_details, write_loan_emi_details
 
 summHeaderCol = 2
 summAmtCol = summHeaderCol + 1
-summLoanNameCol = summAmtCol + 1
+summLoanNameCol = summAmtCol + 1 + 1
 summLoanAmtCol = summLoanNameCol + 1
 
 
@@ -82,7 +82,7 @@ class ExcelReport:
 
     def write_header(self):
         columnNo = 1
-        for header in ('Date', 'Expense Type', 'Amount', 'EMI Left', 'Total Amount'):
+        for header in ('Date', 'Expense Type', 'Amount', 'Bank', 'EMI Left', 'Total Amount'):
             self.sheet.cell(self.rowNo, columnNo).value = header
             columnNo += 1
         self.rowNo += 1
@@ -125,6 +125,8 @@ class ExcelReport:
             if savingsRow is not None:
                 totalLoans += f"-{sheet.cell(savingsRow, summLoanAmtCol).coordinate}"
             sheet.cell(self.rowNo, summLoanAmtCol).value = totalLoans
+            self.totLoanAbsCell = getCellNo(sheet, self.rowNo, summLoanAmtCol)
+            self.totLoanAbsCell = f"${self.totLoanAbsCell[0]}${self.totLoanAbsCell[1:]}"
             self.rowNo += 1
             sheet.cell(self.rowNo, summLoanNameCol).value = 'Year Starting'
             sheet.cell(self.rowNo, summLoanAmtCol).value = int(currDet['yearStAmt'])
@@ -158,7 +160,7 @@ class ExcelReport:
 
     def write_datewise(self):
         columnNo = 1
-        for header in ('Date-wise', 'Amount', 'Total Cumulative', 'ICICI', 'HDFC'):
+        for header in ('Date-wise', 'Amount', 'Total Cumulative', 'ICICI', 'HDFC', 'ANY'):
             self.sheet.cell(self.rowNo, columnNo).value = header
             columnNo += 1
 
@@ -166,14 +168,22 @@ class ExcelReport:
         cumulativeByDate = {}
         hdfcCumulative = 0
         iciciCumulative = 0
+        anyCumulative = 0
         totalCumulative = 0
         for date in reversed(sorted_dates):
             bankAmounts = self.dateDet[date]
             dailyTotal = sum(bankAmounts.values())
             hdfcCumulative += bankAmounts.get('HDFC', 0)
             iciciCumulative += bankAmounts.get('ICICI', 0)
+            anyCumulative += bankAmounts.get('ANY', 0)
             totalCumulative += dailyTotal
-            cumulativeByDate[date] = (dailyTotal, totalCumulative, iciciCumulative, hdfcCumulative)
+            cumulativeByDate[date] = (
+                dailyTotal,
+                totalCumulative,
+                iciciCumulative,
+                hdfcCumulative,
+                anyCumulative,
+            )
 
         self.rowNo += 1
         for date in sorted_dates:
